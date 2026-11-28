@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
+<title>FLI Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081426;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#10233e;border-bottom:1px solid #29466b}
+.brand{color:#65b5ff;font-size:12px;letter-spacing:3px}
+h1{font-size:24px;margin:10px 0}
+p{color:#aebdd0;font-size:14px;line-height:1.5}
+main{padding:16px;max-width:650px;margin:auto}
+.status{background:#123b32;color:#8df1c1;padding:10px;border-radius:8px;font-size:12px}
+h2{font-size:17px;margin-top:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#122541;border:1px solid #29466b;border-radius:12px;padding:16px}
+.card strong{display:block;margin-bottom:8px}
+.card small{color:#9eb1c9}
+button,.upload{background:#1768bd;color:white;border:0;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer}
+button{width:100%;margin-top:10px}
+input,textarea{width:100%;padding:12px;margin:8px 0;background:#0b1b30;border:1px solid #36516f;border-radius:8px;color:white}
+textarea{min-height:90px}
+.panel{background:#10233e;padding:16px;border-radius:12px;margin-top:14px}
+.preview{max-width:100%;max-height:240px;display:none;margin-top:12px;border-radius:8px}
+.case{border-bottom:1px solid #29466b;padding:12px 0;font-size:13px}
+footer{text-align:center;padding:25px;color:#7188a4;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">FUTURE LEGACY</div>
+ <h1>🛡 FLI INTELLIGENCE</h1>
+ <p>AI Security & Investigation Platform</p>
+ <div class="status">● DEMO SYSTEM ONLINE</div>
+</header>
+<main>
+ <h2>COMMAND CENTER</h2>
+ <div class="grid">
+  <div class="card">📷<strong>Photo Analysis</strong><small>Review uploaded evidence</small></div>
+  <div class="card">🎥<strong>CCTV Security</strong><small>Authorised camera monitoring</small></div>
+  <div class="card">📁<strong>Investigations</strong><small>Manage incident cases</small></div>
+  <div class="card">📍<strong>Incident Mapping</strong><small>Record reported locations</small></div>
+  <div class="card">🔔<strong>Security Alerts</strong><small>Manage notifications</small></div>
+  <div class="card">📋<strong>Evidence Reports</strong><small>Organise case information</small></div>
+ </div>
+
+ <section class="panel">
+  <h2>PHOTO EVIDENCE REVIEW</h2>
+  <p>Upload a photograph for visual review. This demo does not identify people or reveal their location.</p>
+  <input type="file" id="photo" accept="image/*">
+  <img id="preview" class="preview" alt="Selected evidence preview">
+  <p id="photoStatus">No photograph selected.</p>
+ </section>
+
+ <section class="panel">
+  <h2>CREATE INVESTIGATION CASE</h2>
+  <input id="caseTitle" placeholder="Case title">
+  <input id="location" placeholder="Reported incident location">
+  <textarea id="details" placeholder="Describe the incident and available evidence"></textarea>
+  <button onclick="addCase()">CREATE CASE</button>
+  <p id="message"></p>
+ </section>
+
+ <section class="panel">
+  <h2>INVESTIGATION REGISTER</h2>
+  <div id="cases"><p>No cases created yet.</p></div>
+ </section>
+
+ <section class="panel">
+  <h2>CAMERA NETWORK</h2>
+  <p>Camera connections will be added in a later development stage. Only connect cameras you own or are authorised to monitor.</p>
+  <div class="status">Camera integration: NOT CONNECTED</div>
+ </section>
+</main>
+<footer>
+FUTURE LEGACY INTELLIGENCE<br>
+Authorised Security & Investigation Platform<br>
+Prototype Version 1.0
+</footer>
+<script>
+const photo=document.getElementById('photo');
+photo.addEventListener('change',()=>{
+ const file=photo.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('image/')){
+  document.getElementById('photoStatus').textContent='Please select an image.';
+  return;
+ }
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const img=document.getElementById('preview');
+  img.src=e.target.result;
+  img.style.display='block';
+  document.getElementById('photoStatus').textContent='Image loaded locally for visual review.';
+ };
+ reader.readAsDataURL(file);
+});
+function addCase(){
+ const title=document.getElementById('caseTitle').value.trim();
+ const location=document.getElementById('location').value.trim();
+ const details=document.getElementById('details').value.trim();
+ if(!title||!details){
+  document.getElementById('message').textContent='Please enter a case title and description.';
+  return;
+ }
+ const item=document.createElement('div');
+ item.className='case';
+ const heading=document.createElement('strong');
+ heading.textContent=title;
+ const place=document.createElement('p');
+ place.textContent='Location: '+(location||'Not provided');
+ const description=document.createElement('p');
+ description.textContent=details;
+ item.append(heading,place,description);
+ const list=document.getElementById('cases');
+ if(list.textContent.includes('No cases created yet.'))list.textContent='';
+ list.prepend(item);
+ document.getElementById('message').textContent='Case added to this demo session.';
+ document.getElementById('caseTitle').value='';
+ document.getElementById('location').value='';
+ document.getElementById('details').value='';
+}
+</script>
+</body>
+</html>
